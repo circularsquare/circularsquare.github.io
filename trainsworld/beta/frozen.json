@@ -1,0 +1,17 @@
+{
+ "task": "T-928",
+ "freeze": "C:\\Users\\anita\\projects\\maps\\trainworld\\data\\frozen\\20261211-152850",
+ "stamp": "20261211-152850",
+ "label": "20261211-vn-drives",
+ "zones": 4910,
+ "tree": "C:\\Users\\anita\\projects\\maps\\.tw-snap",
+ "app": "C:\\Users\\anita\\projects\\maps\\.tw-snap\\trainworld\\app",
+ "commit": "a41030cc3",
+ "corridors": {
+  "sha256": "ef38c274971e2f336cb36a7c13194483f7c531332b3b125eedeb0191fe3bc22b",
+  "world": "c7aa9e9d9f81fff8",
+  "drives": "9c28b2feb42de60f",
+  "src": "70b980880dbd9ed3"
+ },
+ "built": "2026-12-12T00:36:14"
+}
