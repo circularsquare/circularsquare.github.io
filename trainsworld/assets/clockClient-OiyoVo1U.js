@@ -1,0 +1,1 @@
+export{c as exportForShare}from"./clockClient-C4AhkGb8.js";
