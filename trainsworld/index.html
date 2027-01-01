@@ -2,12 +2,118 @@
 sitemap: false
 ---
 <!doctype html>
-<html lang="en" data-theme="pink">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="tw-data" content="https://data.anita.garden/trainworld/v0.5.2/" />
+    <meta name="tw-data" content="https://data.anita.garden/trainworld/v0.6/" />
     <meta name="tw-terrain" content="https://data.anita.garden/trainworld/terrain-world/v2/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>:root,:root[data-theme=pink]{--light-bg:#fbf7f0;--light-accent:#d9788e;--text:#4b403a}:root[data-theme=blue]{--light-bg:#f6f9fb;--light-accent:#4f8ac6;--text:#2f4255}:root[data-theme=green]{--light-bg:#f6f6ec;--light-accent:#7f9f4f;--text:#3d4535}:root{--bg:var(--light-bg);--accent:var(--light-accent)}:root[data-shade=dark],:root[data-shade=dark][data-theme=pink]{--bg:#262120;--text:#ebe3de;--accent:#e08aa0}:root[data-shade=dark][data-theme=blue]{--bg:#1d232a;--text:#dfe7ef;--accent:#6fa3da}:root[data-shade=dark][data-theme=green]{--bg:#22241d;--text:#e3e6d8;--accent:#9dbb68}:root[data-shade=dark]{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:var(--bg)}</style>
+    <meta name="theme-color" content="#fbf7f0" />
+    <!-- page-start.js, inline: it must stay ahead of the content policy, which would refuse it -->
+    <script>
+(function (texts) {
+  if (!("noModule" in document.createElement("script"))) return;
+  var root = document.documentElement;
+  try {
+    var saved = JSON.parse(localStorage.getItem("trainworld-ui") || "{}");
+    var oldThemes = { cream: "pink", sky: "blue", matcha: "green" };
+    if (typeof saved.theme === "string") root.dataset.theme = oldThemes[saved.theme] || saved.theme;
+    if (typeof saved.shade === "string") root.dataset.shade = saved.shade;
+  } catch (e) {}
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--bg").trim();
+
+  var failed = false, box = null;
+  var home = new URL("./", location.href).href;
+  function note(what) {
+    try { sessionStorage.setItem("tw-page-start", what); } catch (e) {}
+  }
+  function wasReload() {
+    var n = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    return n ? n.type === "reload" : !performance.navigation || performance.navigation.type === 1;
+  }
+  function language() {
+    var picks = [new URLSearchParams(location.search).get("lang")];
+    if (picks[0] === "pseudo") return "en";
+    try { picks.push(localStorage.getItem("trainworld-lang")); } catch (e) {}
+    for (var i = 0; i < picks.length; i++) if (texts.hasOwnProperty(picks[i])) return picks[i];
+    var tags = navigator.languages || [navigator.language];
+    for (var j = 0; j < tags.length; j++) {
+      var parts = String(tags[j]).toLowerCase().split(/[-_]/);
+      var hant = parts.slice(1).some(function (s) { return s === "hant" || s === "tw" || s === "hk" || s === "mo"; });
+      var lang = parts[0] !== "zh" ? parts[0] : hant ? "zh-TW" : "zh-Hans";
+      if (texts.hasOwnProperty(lang)) return lang;
+    }
+    return "en";
+  }
+
+  var lang = language(), text = texts[lang];
+  var font = "fonts/Nunito-" + (lang === "ru" ? "cyrillic" : "latin") + ".woff2";
+  var early = document.head.appendChild(document.createElement("link"));
+  early.rel = "preload";
+  early.as = "font";
+  early.type = "font/woff2";
+  early.crossOrigin = "";
+  early.href = font;
+  document.fonts.add(new FontFace("Page start", 'url("' + font + '")', { weight: "200 1000", display: "optional" }));
+  document.addEventListener("readystatechange", function () {
+    if (document.readyState !== "interactive") return;
+    var line = document.getElementById("page-line");
+    line.lang = lang;
+    line.dir = text[2];
+    line.textContent = text[3];
+  }, { once: true });
+
+  function show() {
+    if (box) return;
+    var page = document.getElementById("page-loading");
+    if (!page) return document.addEventListener("DOMContentLoaded", show);
+    page.className = "opening";
+    box = document.createElement("div");
+    box.id = "page-start";
+    box.lang = lang;
+    box.dir = text[2];
+    box.setAttribute("role", "alert");
+    var p = box.appendChild(document.createElement("p"));
+    p.textContent = text[0];
+    var button = box.appendChild(document.createElement("button"));
+    button.textContent = text[1];
+    button.onclick = function () { location.reload(); };
+    page.insertBefore(box, document.getElementById("page-line"));
+    button.focus();
+  }
+
+  function onError(e) {
+    var el = e.target;
+    var what = el.tagName === "SCRIPT" && el.type === "module" ? "script" : el.tagName === "LINK" && el.rel === "stylesheet" ? "stylesheet" : null;
+    if (!what || failed || String(el.src || el.href).indexOf(home) !== 0) return;
+    failed = true;
+    note(what + " failed");
+    if (wasReload() || navigator.onLine === false) return show();
+    setTimeout(function () { location.reload(); }, what === "script" ? 1000 : 0);
+  }
+
+  document.addEventListener("error", onError, true);
+  var slow = setTimeout(function () {
+    if (failed) return;
+    note("slow");
+    show();
+  }, 90000);
+  document.addEventListener("tw-started", function () {
+    clearTimeout(slow);
+    document.removeEventListener("error", onError, true);
+    var sheets = document.querySelectorAll('link[rel="stylesheet"]');
+    for (var i = 0; i < sheets.length; i++) sheets[i].addEventListener("error", onError);
+    if (failed) return;
+    document.removeEventListener("DOMContentLoaded", show);
+    if (box) box.remove();
+  });
+})({"en":["The game's files did not finish downloading. Check your connection and try again.","Reload page","ltr","is loading..."],"ja":["ゲームのファイルのダウンロードが終わりませんでした。接続を確認して、もう一度お試しください。","再読み込み","ltr","読み込み中…"],"zh-Hans":["游戏文件没有下载完。请检查网络连接，然后再试一次。","刷新页面","ltr","正在加载…"],"zh-TW":["遊戲檔案沒有下載完成。請檢查網路連線，然後再試一次。","重新載入頁面","ltr","載入中…"],"es":["Los archivos del juego no terminaron de descargarse. Revisa tu conexión e inténtalo de nuevo.","Recarga","ltr","está cargando..."],"pt":["Os arquivos do jogo não terminaram de baixar. Verifique sua conexão e tente de novo.","Recarregar página","ltr","está carregando..."],"de":["Die Spieldateien wurden nicht fertig heruntergeladen. Prüfe deine Verbindung und versuche es erneut.","Seite neu laden","ltr","wird geladen..."],"fr":["Les fichiers du jeu n’ont pas fini de se télécharger. Vérifiez votre connexion et réessayez.","Recharger la page","ltr","se charge…"],"tr":["Oyunun dosyaları inmeyi bitirmedi. Bağlantını kontrol edip tekrar dene.","Sayfayı yenile","ltr","yükleniyor..."],"ru":["Файлы игры не успели загрузиться. Проверьте подключение и попробуйте снова.","Перезагрузить страницу","ltr","загружается..."],"ko":["게임 파일을 다 내려받지 못했어요. 연결을 확인하고 다시 해 보세요.","새로고침","ltr","불러오는 중..."],"ca":["Els fitxers del joc no han acabat de baixar. Comprova la connexió i torna-ho a provar.","Recarrega","ltr","s'està carregant…"],"id":["File game belum selesai diunduh. Periksa koneksimu lalu coba lagi.","Muat ulang","ltr","sedang dimuat..."],"it":["I file del gioco non hanno finito di scaricarsi. Controlla la connessione e riprova.","Ricarica pagina","ltr","si sta caricando..."],"pl":["Pliki gry nie skończyły się pobierać. Sprawdź połączenie i spróbuj ponownie.","Odśwież stronę","ltr","wczytuje się..."],"ar":["لم يكتمل تنزيل ملفات اللعبة. تحقق من اتصالك وحاول مجدداً.","إعادة تحميل الصفحة","rtl","قيد التحميل..."]});
+</script>
+    <!-- here, not in the stylesheet: the map sizes its canvases from #map, so #map must never take its size from
+         them. Without this a page whose stylesheet failed grows the map without end. -->
+    <style>#map{contain:size}</style>
+    <style>.opening{z-index:101;scrollbar-gutter:stable both-edges;text-align:center;background:var(--bg);color:var(--text);position:fixed;inset:0;overflow:auto}:root{--start-top:max(16px, calc((100dvh - 600px) / 2))}#page-status{padding:var(--start-top) 16px 16px}#page-status svg{stroke-linecap:butt;max-width:100%;height:auto;margin:auto;display:block}#page-line{margin:0 16px 16px;font:700 18px/1.45 Page start,system-ui,sans-serif}#page-start~#page-line,#page-errors:not(:empty)~#page-line{display:none}#page-start{padding:0 24px 24px;font:18px/1.5 system-ui,sans-serif}#page-start p{max-width:28em;margin:0 auto 16px}#page-start button{font:inherit;color:inherit;cursor:pointer;background:0 0;border:2px solid;border-radius:8px;padding:8px 20px}</style>
     <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com; worker-src 'self' blob:" />
     <title>trainsworld</title>
     <meta name="description" content="Build trains around the world! A free web train building game." />
@@ -25,20 +131,31 @@ sitemap: false
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icon-192.png" />
-    <meta name="theme-color" content="#fbf7f0" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="trainsworld" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <script src="track.js"></script>
-    <script type="module" crossorigin src="./assets/index-CGogqAbO.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/runtimeInvariants-C3HhZkpl.js">
-    <link rel="modulepreload" crossorigin href="./assets/clockClient-5cfegDWa.js">
-    <link rel="modulepreload" crossorigin href="./assets/StartLogo-CnKgBth3.js">
-    <link rel="modulepreload" crossorigin href="./assets/diagnostics-DNUflVg_.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CdPy63Xl.css">
+    <script type="module" crossorigin src="./assets/index-DLR7PpfE.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/runtimeInvariants-BWeFbsI9.js">
+    <link rel="modulepreload" crossorigin href="./assets/clockClient-Bd065ibH.js">
+    <link rel="modulepreload" crossorigin href="./assets/trainSlots-D0QGe_Bh.js">
+    <link rel="modulepreload" crossorigin href="./assets/demandViews-CBd_x1MR.js">
+    <link rel="modulepreload" crossorigin href="./assets/StartLogo-qxEcvC_s.js">
+    <link rel="modulepreload" crossorigin href="./assets/diagnostics-CQjoQXRR.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DhnrWLq4.css">
   </head>
   <body>
+    <div id="page-loading" class="opening" data-nosnippet>
+      <div id="page-status"><svg aria-hidden="true" viewBox="0 0 702.512 299.6" style="width:clamp(90px, 75vw - 24px, 553.2282px)" fill="none" stroke-linejoin="round">
+    <g stroke-width="10.6392" stroke-linecap="round"><path stroke="#1f6fd1" d="M22 151.6 97 151.6 104.9 151 112.9 149.2 120.7 146.2 128 142.1 134.7 137.1 137.7 134.3 142.9 128.2 147.1 121.6 150 114.6 170.5 22 145.3 136.8 145.3 139.6 146.2 143.5 148.3 146.9 150.3 148.7 154.1 150.6 156.9 151.4 170.6 151.5 173.8 151 178.5 149.4 184.1 145.8 187.4 142.2 189 139.6 190.2 136.8 200.1 92.2 201 89.4 203.3 85.4 206.6 81.8 209.2 79.8 213.7 77.5 216.9 76.6 221.6 76 239.6 76"/><path stroke="#1f6fd1" d="M129.2 59.8 198.2 59.8"/><path stroke="#1a9a4a" d="M313.4 81.4 286.4 81.4 279.3 82.2 274.5 83.7 270 85.8 265.8 88.5 262 91.8 257.6 97.4 254.7 103.6 249 129.4 248.9 133.6 249.6 137.6 251.2 141.2 253.5 144.5 256.5 147.2 262.1 150.1 268.7 151.5 273.4 151.5 278.2 150.8 285.2 148.3 291.7 144.5 295.4 141.2 299.9 135.6 302.8 129.4 313.7 80.1 301.6 135.4 301.3 139.6 301.7 142.2 303.5 145.8 305.3 147.8 308.7 150.1 312.9 151.4 328.2 151.4 332.9 150.1 337.4 147.8 342.4 143.5 345 139.6 346.2 136.8 359.6 76 346.6 135.4 346.2 138.2 346.4 140.9 347.8 144.7 349.3 146.9 351.3 148.7 353.7 150.1 356.5 151 359.4 151.5 370 151.6"/><path stroke="#e62aa6" d="M369.8 58.6 373.6 58.1 376.1 57.2 380.4 54.2 383.4 49.9 384.2 47.5 384.8 43.6 384.2 39.7 383.4 37.3 380.4 33 376.1 30 372.4 28.8 369.8 28.6 367.2 28.8 363.4 30 359.2 33 356.2 37.3 355.3 39.7 354.8 43.6 355.3 47.5 356.2 49.9 359.2 54.2 363.4 57.2 365.9 58.1 369.8 58.6"/><path stroke="#8a3fb8" d="M352 151.6 376.2 151.4 380.9 150.1 384 148.7 389.3 144.7 392.3 140.9 394.2 136.8 404.1 92.2 405.6 88 408.3 84.1 413.2 79.8 419.3 77 425.6 76 446.6 76 451.2 76.6 453.9 77.5 456.3 78.9 459.1 81.8 460.4 84.1 461.4 88 461.1 92.2 451.3 136.8 451.3 139.6 451.7 142.2 452.8 144.7 454.3 146.9 456.3 148.7 458.7 150.1 461.5 151 464.4 151.5 485.6 151.5 488.8 151 493.5 149.4 496.4 147.8 500.3 144.7 504 139.6 505.6 135.4 507.2 127.5 507.3 124.9 506.9 122.4 505.3 119.1 503.6 117.3 501.6 115.8 497.9 114.3 490.4 113.5 487.3 112.7 484.5 111.5 481.1 108.7 478.8 105.1 477.8 100.9 478.2 96.4 479.5 91.6 482.2 86.9 486.1 82.8 489.2 80.4 494.4 77.8 498.1 76.6 501.8 76.1 521.6 76"/><path stroke="#0e9a9a" d="M260.6 202 247.6 261.4 247.2 264.2 247.4 266.9 248.2 269.5 249.5 271.8 251.3 273.8 253.5 275.4 256.1 276.6 258.9 277.4 262 277.6 269.7 277.4 276 275.4 281.6 271.8 285.8 266.9 287.2 264.2 288.1 261.4 297.6 218.2 287.8 262.8 287.9 266.9 289.3 270.7 291.8 273.8 295.2 276.1 298 277 302.5 277.6 308.6 277.5 313.4 276.6 319.4 273.8 323.3 270.7 327 265.6 328.6 261.4 341.6 202"/><path stroke="#d7263d" d="M319 277.6 399.4 277.5 404.2 276.8 408.9 275.3 413.5 273.2 417.7 270.5 421.4 267.2 424.6 263.6 427 259.6 428.8 255.4 434.1 231.7 434.6 227.5 434.3 223.4 433.2 219.6 431.2 216.1 428.5 213.1 425.2 210.7 421.4 208.9 417.1 207.8 406.4 207.4 401.7 207.8 396.9 208.9 390 211.8 385.8 214.5 382 217.8 377.6 223.4 375.4 227.5 374.1 231.7 369 255.4 369.1 261.6 371.2 267.2 374.9 271.9 378.2 274.3 384.2 276.8 388.7 277.5 436 277.6 439.2 277.4 443.9 276.1 447 274.7 451.1 271.8 454.4 268.2 456.7 264.2 467.4 216.8 469.4 212.7 471.3 210.1 476.2 205.8 479.2 204.2 483.9 202.6 488.6 202 506.6 202"/><path stroke="#f2c200" d="M542.5 148 517.3 262.8 517.3 265.6 517.7 268.2 518.8 270.7 520.3 272.9 522.3 274.7 524.7 276.1 527.5 277 530.4 277.5 590.6 277.5 593.8 277 598.5 275.4 602.8 272.9 606.4 269.5 609 265.6 610.6 261.4 617.1 231.7 617.6 227.5 617.3 223.4 616.2 219.6 614.2 216.1 611.5 213.1 608.2 210.7 604.4 208.9 600.1 207.8 593.1 207.5 585.9 208.9 581.2 210.7 576.8 213.1 571 217.8 566.6 223.4 563.7 229.6 558.3 253.3 557.8 257.5 558.1 261.6 560.2 267.2 563.9 271.9 569.1 275.3 575.4 277.2 589.4 277.6 594.1 277.1 600.2 274.7 604.3 272 606.6 269.7 609.3 265.9 610.9 261.7 638.5 148"/><path stroke="#e62aa6" d="M680.5 148 660.9 237.1"/><path stroke="#e62aa6" d="M655.6 274.9 660.2 274.1 663.3 272.5 665.1 270.9 667.8 267.1 668.6 264.9 669.1 261.4 668.6 257.9 667.8 255.7 665.1 251.9 661.3 249.2 657.9 248.1 655.6 247.9 653.2 248.1 649.9 249.2 646 251.9 643.3 255.7 642.3 259.1 642.1 261.4 642.9 266 643.9 268.2 646 270.9 648.8 273.1 650.9 274.1 655.6 274.9"/></g>
+    <defs><path id="logo-stops" d="M24 151.6 51 151.6M159.3 73 165.1 46.6M237.6 76 219.6 76.1 215.2 77 211.1 78.6M311.4 81.4 284.5 81.4M349 124.3 354.8 97.9M368 151.6 359 151.5 354.6 150.5 352.6 149.5 349.2 146.7 347.9 144.8 346.2 140.7M354 151.6 374.2 151.5 380.8 150.2M422.7 76.2 449.6 76.2M519.6 76 501.6 76.1 497.2 76.9 493 78.3M260.2 204 254.4 230.3M341.2 204 335.4 230.3M321 277.6 348 277.6M422.7 209.4 418.4 208 411.7 207.4 402.7 207.6 396.1 209.1M504.6 202 486.6 202.1 482.2 203 478.1 204.6M542.1 150 536.3 176.3M524.7 276.1 526.8 276.9 531.3 277.6 551.5 277.6M581.3 210.6 575.4 214.1 570.4 218.5 566.3 223.8 563.6 230M638 149.9 631.7 176.2M680.1 150 674.3 176.3M661.3 235.1 667.1 208.8"/></defs>
+    <use href="#logo-stops" stroke="#2b2b2b" stroke-width="10.5415"/>
+    <use href="#logo-stops" stroke="white" stroke-width="6.541499999999999"/>
+    <g stroke-width="9" stroke-linecap="round"><path stroke="#1f6fd1" d="M79.3 151.6 95.3 151.6"/><path stroke="#1a9a4a" d="M296.2 140.3 300.9 133.9 303.6 126.4"/><path stroke="#8a3fb8" d="M428.1 76 444.1 76"/><path stroke="#0e9a9a" d="M293.5 236.9 290 252.5"/><path stroke="#d7263d" d="M432.3 239.7 434 231.9 434.4 224"/><path stroke="#f2c200" d="M582.6 210.1 575.7 213.9 569.7 219.2"/><path stroke="#e62aa6" d="M666 214.2 662.5 229.8"/><path stroke="white" stroke-width="5" d="M79.3 151.6 95.3 151.6M296.2 140.3 300.9 133.9 303.6 126.4M428.1 76 444.1 76M293.5 236.9 290 252.5M432.3 239.7 434 231.9 434.4 224M582.6 210.1 575.7 213.9 569.7 219.2M666 214.2 662.5 229.8"/></g>
+  </svg></div>
+      <div id="page-errors"></div>
+      <p id="page-line" role="status"></p>
+    </div>
     <div id="game" data-nosnippet>
       <div id="dock-root"></div>
       <div id="main">
@@ -46,6 +163,7 @@ sitemap: false
         <div id="map"></div>
         <div id="tools-root"></div>
         <div id="debug-root"></div>
+        <div id="loading-root"></div>
       </div>
     </div>
     <script nomodule src="legacy-browser.js"></script>

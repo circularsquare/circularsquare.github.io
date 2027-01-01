@@ -202,11 +202,15 @@ Map data © OpenStreetMap contributors, under the Open Database License.
 
 Basemap © OpenMapTiles, served by OpenFreeMap. Rail lines from OpenStreetMap and national rail registers.
 
+Map style adapted from [Positron](https://raw.githubusercontent.com/openmaptiles/positron-gl-style/master/LICENSE.md) by CARTO, Stamen and Paul Norman (CC BY), via OpenMapTiles and OpenFreeMap.
+
 © EuroGeographics for the administrative boundaries.
 
 Population and built-up areas from GHSL, © European Union 1995-2025, and Kontur Population (CC BY 4.0).
 
 Boundaries from geoBoundaries (Spain's from the Instituto Geográfico Nacional, CC BY 4.0), Natural Earth and the Office for National Statistics. Contains OS data © Crown copyright and database right 2025.
+
+Boundaries in Azerbaijan, Bhutan, Cambodia, Colombia, Egypt, Iran, Laos, Nepal, Pakistan, Peru, Qatar and Türkiye from OCHA, via the Humanitarian Data Exchange ([CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/)). Population tables from the same place for Bhutan (National Statistics Bureau), Colombia (DANE), Iran (Statistical Centre of Iran), Laos (Lao Statistics Bureau) and Türkiye (TurkStat). Boundaries in Lebanon and Palestine and population estimates for Lebanon, also from OCHA.
 
 Contains public sector information licensed under the Open Government Licence v3.0 (ONS, Nomis, Department for Education, National Records of Scotland, NISRA) and the Open Government Licence (Ontario).
 
@@ -218,13 +222,17 @@ Adapted from Statistics Canada, 2021 Census. This does not constitute an endorse
 
 Australian Bureau of Statistics, 2021 Census and statistical areas (CC BY 4.0).
 
+Stats NZ, 2023 Census, statistical areas and 2025 employee counts (CC BY 4.0).
+
 US Census Bureau, NCES, FAA and the Bureau of Transportation Statistics.
+
+Population of Indonesia and the Philippines from US Census Bureau tables, via the Humanitarian Data Exchange (CC BY).
 
 New York subway, LIRR and Metro-North timetables from MTA open data, NJ Transit rail timetables, and PATH timetables from the Port Authority of New York and New Jersey. The game is not affiliated with or endorsed by the MTA, NJ Transit or the Port Authority.
 
-Paris timetables © Île-de-France Mobilités, under the Open Database License.
+Paris timetables © Île-de-France Mobilités. Contient des informations d'[Île-de-France Mobilités](https://transport.data.gouv.fr/datasets/horaires-prevus-sur-les-lignes-de-transport-en-commun-dile-de-france-gtfs-datahub), présentement mises à disposition aux conditions de la [Licence Mobilités](https://cloud.fabmob.io/s/eYWWJBdM3fQiFNm).
 
-China township populations from the ASPECT population grid (Ju et al. 2025, Scientific Data), CC BY 4.0.
+China township populations from the ASPECT population grid (Ju et al. 2025, Scientific Data).
 
 INSEE and geo.api.gouv.fr (Licence Ouverte 2.0). © Statistisches Bundesamt (Destatis), Zensus 2022. © BKG 2025, dl-de/by-2-0. Pendleratlas of the statistical offices of the Federation and the Länder.
 
@@ -232,17 +240,37 @@ Processed from Japan's 2020 census and 2021 economic census (Statistics Bureau o
 
 IBGE. Metrô de São Paulo origin and destination survey 2017. Ministry of the Interior and Safety (Korea). Census of India 2011. Shanghai Municipal Statistics Bureau.
 
-World Bank (CC BY 4.0), Maddison Project Database 2023 (CC BY 4.0), Eurostat, Wikidata and OurAirports.
+Fuente: INEGI, Censo de Población y Vivienda 2020, Marco Geoestadístico 2020 and DENUE 2026.
+
+Fuente: Departamento Administrativo Nacional de Estadística: [www.dane.gov.co](https://www.dane.gov.co).
+
+The Central Bureau of Statistics (CBS), Selected Data by Localities and Statistical Areas, 2022 Census (7 September 2026), available online: [data.gov.il](https://data.gov.il/dataset/3bd97fde-6cc3-456d-ab63-1caad16b2b6a), according to the CBS license at the website [www.cbs.gov.il](https://www.cbs.gov.il/en/Pages/Enduser-license.aspx).
+
+Palestinian Central Bureau of Statistics, 2025 population estimates (CC BY 4.0).
+
+Hong Kong jobs from the 2021-based Territorial Population and Employment Data Matrix, by the Planning Department of the Government of the Hong Kong SAR, via DATA.GOV.HK.
+
+Contains information from [Employed Residents Aged 15 Years and Over by Planning Area of Workplace, Usual Mode of Transport to Work and Planning Region of Residence (Census of Population 2020)](https://data.gov.sg/datasets/d_5b38192e9c6f8d2c5f38c70939c76e71/view) accessed on 24 December 2026, from the Singapore Department of Statistics, under the [Singapore Open Data Licence](https://data.gov.sg/open-data-licence).
+
+Taiwan figures from the Directorate-General of Budget, Accounting and Statistics, the Ministry of the Interior and the Ministry of Education, 2023 and 2024.
+
+Russia's 2021 census from Rosstat, processed by Esli byt tochnym, 2025, [doi 10.48612/tochno/allsettlements](https://doi.org/10.48612/tochno/allsettlements) (CC BY 4.0).
+
+District populations from [Thomas Brinkhoff: City Population, http://www.citypopulation.de](http://www.citypopulation.de) (CC BY 3.0). First published by the National Institute of Statistics (Cambodia), CAPMAS (Egypt), the Central Statistical Organization (Iraq), Statistics Korea, the National Statistical Committee (Kyrgyzstan), the High Commission for Planning (Morocco), INEI (Peru), the Planning and Statistics Authority (Qatar), the National Statistical Office (Thailand), the Statistics Agency of Uzbekistan ([www.stat.uz](https://www.stat.uz)) and the General Statistics Office (Vietnam).
+
+World Bank (CC BY 4.0), ILO modelled estimates (CC BY 4.0), Maddison Project Database 2023 (CC BY 4.0), Eurostat, Wikidata and OurAirports.
+
+Trips between countries from the Global Transnational Mobility Dataset 2.0 by Grohmann, Recchi and Bernasconi (European University Institute, 2026), [doi 10.5281/zenodo.18496028](https://doi.org/10.5281/zenodo.18496028) (CC BY 4.0), Eurostat (tour_dem_ttw, 2019), Statistics Canada (table 24-10-0053-01, 2019), INEGI (Encuestas de Viajeros Internacionales, 2019) and national tourism counts for 35 pairs of countries.
 
 Large lakes from Natural Earth. Terrain classes from GEDTM30 (OpenGeoHub, CC BY 4.0). Hill shading from Terrain Tiles on AWS Open Data.
 
-Satellite imagery: Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2024, CC BY-NC-SA 4.0), GSI Japan (Geospatial Information Authority of Japan) and the USGS National Map.
+Satellite imagery: EOxCloudless [https://cloudless.eox.at](https://cloudless.eox.at) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024), under [CC BY-NC-SA 4.0](https://cloudless.eox.at/license-non-commercial), GSI Japan (Geospatial Information Authority of Japan) and the USGS National Map.
 
-Fonts Zen Maru Gothic, Huninn, Hanzi Round (cut from Chill Round M by ChillType), Noto Sans and Nunito, under the SIL Open Font License 1.1.
+Fonts Zen Maru Gothic, Huninn, Hanzi Round (cut from Chill Round M by ChillType), Noto Sans, Nunito and Parastoo, under the SIL Open Font License 1.1.
 
 Flags beside player names: flag-icons by Panayiotis Lipiridis and circle-flags by HatScripts (MIT licence); Japanese prefecture flags and flags of Spanish regions, the Azores and Paris from Wikimedia Commons (public domain or CC0).
 
-Finger snap recording by freesound_community, cork pop by Universfield, wood knock by rohhsadotcom and magazine insert by freesounds-4u, all from Pixabay.
+[Finger snap (recording)](https://freesound.org/people/banan_/sounds/387082/) by banan_ on Freesound (CC0). Cork pop by Universfield, wood knock by rohhsadotcom and magazine insert by freesounds-4u, all from Pixabay.
 
 All data was adapted for this game.
 
